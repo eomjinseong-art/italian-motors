@@ -11,6 +11,9 @@ import {
   NADOO_GARAGE_URL,
   partsHref,
   SITE_NAME,
+  TRAFFIC_CAR_URL,
+  TRAFFIC_COIN_URL,
+  TRAFFIC_REALESTATE_URL,
   USA_MOTORS_URL,
 } from "@/lib/site";
 
@@ -23,6 +26,11 @@ const ARCHIVE_LINKS = [
   { href: FF_ARCHIVE_URL, label: "분노의 질주 아카이브" },
   { href: MI_ARCHIVE_URL, label: "미션 임파서블 아카이브" },
   { href: JOHNWICK_ARCHIVE_URL, label: "존 윅 아카이브" },
+];
+
+const TRAFFIC_CHIPS = [
+  { href: TRAFFIC_REALESTATE_URL, label: "부동산" },
+  { href: TRAFFIC_COIN_URL, label: "코인" },
 ];
 
 export function Footer() {
@@ -60,6 +68,32 @@ export function Footer() {
               </a>
             ))}
           </nav>
+          <aside className="mt-4 max-w-xl rounded-2xl border border-line bg-card px-4 py-3" aria-label="유튜브 신호등">
+            <a
+              href={TRAFFIC_CAR_URL}
+              className="text-sm font-medium hover:text-accent"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              🚦 자동차 유튜브 신호등
+            </a>
+            <p className="mt-1 text-xs leading-relaxed text-muted">
+              유튜브, 보기 전에 신호등부터 — AI가 볼만한 영상만 골라줘요
+            </p>
+            <nav className="mt-2 flex flex-wrap gap-1.5" aria-label="다른 주제 신호등">
+              {TRAFFIC_CHIPS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted hover:border-accent hover:text-accent"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </aside>
         </div>
         <PartsCta campaign="footer" />
       </div>
